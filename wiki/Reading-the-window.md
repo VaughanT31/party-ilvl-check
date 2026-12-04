@@ -33,6 +33,8 @@ Every Mythic+ key you finish is remembered on your own computer. A player you've
 - `/ilvlcheck runs min 10` only remembers keys from +10 up
 - `/ilvlcheck runs max 500` changes how many are kept (1000 to start with, oldest dropped first)
 - `/ilvlcheck runs clear` forgets everything
+- `/ilvlcheck runs Name` lists every remembered run with that player, newest first, and how many were timed (the realm is optional)
+- `/ilvlcheck runs dungeons` shows each dungeon's runs, how many were timed and your highest timed key there
 
 ---
 

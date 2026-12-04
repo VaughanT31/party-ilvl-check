@@ -282,6 +282,68 @@ function ILvlCheck:CHALLENGE_MODE_COMPLETED()
     Record(RETRIES)
 end
 
+local function RunLine(run)
+    return ("  %s: %s +%s, %s, with %s"):format(date("%d %b", run.t), run.n or "?", run.l or "?",
+        run.ok and "timed" or "over time", #(run.p or {}) > 0 and table.concat(run.p, ", ") or "nobody")
+end
+
+-- /ilvlcheck runs dungeons: each dungeon's runs, how many were timed and
+-- the highest key timed there.
+function History.PrintDungeons(say)
+    local list, byMap = {}, {}
+    for _, run in ipairs(Runs()) do
+        local key = run.m or run.n or "?"
+        local item = byMap[key]
+        if not item then
+            item = { name = run.n or "?", runs = 0, timed = 0, best = 0 }
+            byMap[key] = item
+            list[#list + 1] = item
+        end
+        item.runs = item.runs + 1
+        if run.ok then
+            item.timed = item.timed + 1
+            item.best = math.max(item.best, tonumber(run.l) or 0)
+        end
+    end
+    if #list == 0 then
+        print(say .. "no runs remembered yet. Every key you finish is kept.")
+        return
+    end
+    table.sort(list, function(a, b) return a.runs > b.runs or (a.runs == b.runs and a.name < b.name) end)
+    print(say .. "your remembered runs by dungeon:")
+    for _, item in ipairs(list) do
+        print(("  %s: %d %s, %d timed%s"):format(item.name, item.runs, item.runs == 1 and "run" or "runs",
+            item.timed, item.best > 0 and (", best timed +" .. item.best) or ""))
+    end
+end
+
+-- /ilvlcheck runs Name: every remembered run with that player, newest
+-- first (the 10 latest). Matches the name with or without the realm.
+function History.PrintWith(say, wanted)
+    wanted = wanted:lower()
+    local found, timed = {}, 0
+    local runs = Runs()
+    for index = #runs, 1, -1 do
+        local run = runs[index]
+        for _, name in ipairs(run.p or {}) do
+            local lower = name:lower()
+            if lower == wanted or lower:match("^[^%-]+") == wanted then
+                found[#found + 1] = run
+                if run.ok then timed = timed + 1 end
+                break
+            end
+        end
+    end
+    if #found == 0 then
+        print(say .. ("no remembered runs with %s."):format(wanted))
+        return
+    end
+    print(say .. ("%d %s with %s, %d timed. Newest first:"):format(#found, #found == 1 and "run" or "runs", wanted, timed))
+    for index = 1, math.min(10, #found) do
+        print(RunLine(found[index]))
+    end
+end
+
 -- /ilvlcheck runs ...
 function ILvlCheck:RunsCommand(args)
     local say = "|cff66ccffParty iLvl Check:|r "
@@ -294,15 +356,19 @@ function ILvlCheck:RunsCommand(args)
         History.Clear()
         print(say .. "forgot every run.")
         return
+    elseif command == "dungeons" then
+        History.PrintDungeons(say)
+        return
+    elseif command ~= "" and command ~= "min" and command ~= "max" then
+        History.PrintWith(say, command)
+        return
     end
 
     local runs = Runs()
     local least = History.GetMinLevel()
-    print(say .. ("%d runs remembered, up to %d. %s /ilvlcheck runs min 10, max 500 or clear."):format(
+    print(say .. ("%d runs remembered, up to %d. %s /ilvlcheck runs min 10, max 500, clear, dungeons or a player's name."):format(
         #runs, History.GetMax(), least > 0 and ("Keys from +%d."):format(least) or "Every key level."))
     for index = #runs, math.max(1, #runs - 4), -1 do
-        local run = runs[index]
-        print(("  %s: %s +%s, %s, with %s"):format(date("%d %b", run.t), run.n or "?", run.l or "?",
-            run.ok and "timed" or "over time", #run.p > 0 and table.concat(run.p, ", ") or "nobody"))
+        print(RunLine(runs[index]))
     end
 end

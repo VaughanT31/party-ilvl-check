@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.10.0
+
+- **Look up a player's runs:** `/ilvlcheck runs Name` lists every key you remember running with them, newest first, and how many were timed. The realm is optional.
+- **Runs by dungeon:** `/ilvlcheck runs dungeons` shows each dungeon's runs, how many were timed and your highest timed key there.
+- **12.1.5 dropped:** patch 12.1.7 is live, so the addon no longer lists 12.1.5 as a supported version.
+
 ## 1.9.0
 
 - **WoW Forever:** the ready check window now works on WoW Forever, ready for its raids. It checks Forever's own buffs (Mark of the Wild, Power Word: Fortitude, Arcane Intellect, Battle Shout and the paladin Blessings, raid-wide versions included), Well Fed, a flask or elixir and your weapon oil or stone, and flags missing enchants on the neck, back, chest, wrists, hands, feet and weapons (a shield too). The group bar shows interrupts, dispels, battle res and Bloodlust from Forever's classes. Mythic+ scores and keys are hidden there. Raid mode works for 10, 20 and 40 players.
