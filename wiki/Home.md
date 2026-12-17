@@ -9,6 +9,7 @@ Also on the website: [Party iLvl Check wiki](https://ctrlshiftzed.com/wiki/party
 - [Getting started](Getting-started.md): Install it, and the window opens on the next ready check and checks everyone.
 - [Reading the window](Reading-the-window.md): What each player's row shows, the summary tiles and the minimum item level.
 - [Group utility and keys](Group-utility-and-keys.md): Interrupts, dispels, battle res and Bloodlust for the whole group, and everyone's keystones.
+- [Loot helper and key check](Loot-helper-and-key-check.md): Who a tradeable drop is an upgrade for, and whether a key looks like a stretch for someone.
 - [Buffs and gear checks](Buffs-and-gear-checks.md): The ring of icons on each row: class buffs, food, flask, augment rune, weapon oil, enchants and gems.
 - [WoW Forever](WoW-Forever.md): The ready check window on WoW Forever: its own buffs, enchants and group utility, in dungeons and raids.
 - [Raids and group finder](Raids-and-group-finder.md): Raid mode for big groups, and checking applicants when you list a key.

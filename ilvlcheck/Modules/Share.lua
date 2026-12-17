@@ -16,6 +16,9 @@ local ILvlCheck = ns.ILvlCheck
 --      ready check, and when it changes enough to matter. Copies before 1.8
 --      don't know D and skip it (S can't grow: they'd drop the whole S).
 --      Only used from the player themselves.
+--   G  "gear by slot" (1.11): item level per slot, yours with S and an
+--      inspect's with R, for the loot helper (Modules/Loot.lua). Older
+--      copies don't match it and skip it.
 -- Every message names the player by GUID. A message is used only when that
 -- GUID belongs to someone in your group, and an S only when it comes from
 -- that player themselves (the server fills in who sent an addon message).
@@ -144,10 +147,23 @@ function Share.EncodeDurability(guid, percent)
     return ("D|%s|%d"):format(guid or "", percent or 0)
 end
 
+-- Gear by slot: G|guid|slot:ilvl,slot:ilvl,...
+function Share.EncodeSlots(guid, slots)
+    return ("G|%s|%s"):format(guid or "", ns.Loot.EncodeSlots(slots))
+end
+
 -- The message as a table, or nil when it isn't one of ours.
 function Share.Decode(message)
     if type(message) ~= "string" or #message > 255 then
         return nil
+    end
+    local gGuid, gSlots = message:match("^G|(Player%-[^|]+)|([%d:,]+)$")
+    if gGuid then
+        local slots = ns.Loot and ns.Loot.DecodeSlots(gSlots)
+        if not slots then
+            return nil
+        end
+        return { kind = "G", guid = gGuid, slots = slots }
     end
     local dGuid, dPercent = message:match("^D|(Player%-[^|]+)|(%d+)$")
     if dGuid then
@@ -221,6 +237,10 @@ function Share:Apply(data, sender)
     end
     local key = ILvlCheck:GetUnitKey(unit)
     local entry = key and ILvlCheck.players[key]
+    if data.kind == "G" then
+        ns.Loot.Remember(data.guid, data.slots, entry)
+        return true
+    end
     if data.kind == "D" then
         -- Kept on the entry (and the gear check, for its tooltip) until they leave.
         if not entry then
@@ -283,7 +303,11 @@ function Share:SendSelf()
     if not ilvl then
         return false
     end
-    local sent = Send(Share.Encode("S", UnitGUID("player"), ilvl, ILvlCheck:GetPlayerSpecID(), ILvlCheck:AuditGear("player")))
+    local audit = ILvlCheck:AuditGear("player")
+    local sent = Send(Share.Encode("S", UnitGUID("player"), ilvl, ILvlCheck:GetPlayerSpecID(), audit))
+    if audit and audit.slots then
+        Send(Share.EncodeSlots(UnitGUID("player"), audit.slots))
+    end
     self:SendDurability()
     return sent
 end
@@ -319,7 +343,11 @@ function Share:Relay(unit, ilvl, specID, audit)
     if not guid or Secret(guid) or not ilvl then
         return false
     end
-    return Send(Share.Encode("R", guid, ilvl, specID, audit))
+    local sent = Send(Share.Encode("R", guid, ilvl, specID, audit))
+    if sent and audit and audit.slots then
+        Send(Share.EncodeSlots(guid, audit.slots))
+    end
+    return sent
 end
 
 -- Called when the window scans: say who you are and ask the others.

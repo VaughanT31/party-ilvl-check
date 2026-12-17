@@ -101,6 +101,30 @@ function ILvlCheck:CreateRow(parent, index)
     row.specText:SetWordWrap(false)
     row.specText:SetTextColor(0.65, 0.65, 0.70)
 
+    -- Hover the name, score and spec for the key check (1.11). Motion only,
+    -- so a click still reaches the window (dragging it).
+    row.keyHover = CreateFrame("Frame", nil, row)
+    row.keyHover:SetPoint("TOPLEFT", 0, 0)
+    row.keyHover:SetSize(BUFF_ICON_START_X - 4, ROW_HEIGHT)
+    if row.keyHover.EnableMouseMotion then
+        row.keyHover:EnableMouseMotion(true)
+    else
+        row.keyHover:EnableMouse(true)
+    end
+    row.keyHover:SetScript("OnEnter", function(self)
+        local entry = self.entry
+        if not entry or not entry.keyCheck then
+            return
+        end
+        GameTooltip:SetOwner(self, "ANCHOR_TOP")
+        GameTooltip:SetText(entry.displayName or "")
+        ILvlCheck:AddKeyCheckTooltip(entry)
+        GameTooltip:Show()
+    end)
+    row.keyHover:SetScript("OnLeave", function()
+        GameTooltip:Hide()
+    end)
+
     row.buffIcons = {}
     local previousIcon
     for iconIndex = 1, MAX_BUFF_ICONS do
@@ -506,10 +530,15 @@ function ILvlCheck:UpdateUI()
         return
     end
 
+    if not ns.IS_FOREVER then
+        self:UpdateKeyChecks()
+    end
+
     for index = 1, #self.rowPool do
         local row = self.rowPool[index]
         local key = self.displayOrder[index]
         local entry = key and self.players[key]
+        row.keyHover.entry = entry
 
         if entry then
             local classColor = entry.classFile and RAID_CLASS_COLORS[entry.classFile]
@@ -543,6 +572,11 @@ function ILvlCheck:UpdateUI()
                     row.scoreText:SetTextColor(0.70, 0.82, 1.00)
                     row.scoreText:SetText("M+ Score: -")
                     row.scoreText:Show()
+                end
+                -- "key stretch" after the score (1.11, Modules/KeyCheck.lua).
+                local stretch = ns.FormatKeyCheck(entry.keyCheck)
+                if stretch and row.scoreText:IsShown() then
+                    row.scoreText:SetText(row.scoreText:GetText() .. "  " .. stretch)
                 end
 
                 -- Their best run here goes on the spec line, which has room for it.

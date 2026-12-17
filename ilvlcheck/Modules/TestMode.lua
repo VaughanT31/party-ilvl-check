@@ -21,6 +21,7 @@ function ILvlCheck:GenerateTestRoster()
         playerEntry.testReady = "ready"
         playerEntry.dungeonRun = { level = math.random(8, 16), timed = true }
         playerEntry.testKeystone = { level = math.random(10, 16), mapID = nil }
+        playerEntry.testBestTimed = math.random(12, 18)
         self:ApplyGearAudit(playerEntry, self:GenerateMockGearAudit())
     end
 
@@ -79,6 +80,8 @@ function ILvlCheck:GenerateTestRoster()
                 -- One without a key, one unknown (no LibKeystone), the rest with keys.
                 testKeystone = (index == 2) and false or (index == 4) and nil or { level = math.random(6, 18), mapID = nil },
                 mythicRating = (index == 2) and 0 or math.random(800, 3200),
+                -- Highest timed key, for the key check: one well below the key.
+                testBestTimed = (index == 3) and 5 or math.random(12, 20),
                 ilvl = ilvl,
                 status = "Ready",
                 -- Two of them "have the addon", to show its mark.

@@ -148,6 +148,9 @@ function ILvlCheck:ADDON_LOADED(loadedAddonName)
         elseif msg == "runs" or msg:match("^runs%s") then
             ILvlCheck:RunsCommand(msg:match("^runs%s+(.*)$"))
             return
+        elseif msg == "loot" or msg:match("^loot%s") then
+            ILvlCheck:LootCommand(msg:match("^loot%s+(%S+)"))
+            return
         elseif msg == "post" then
             ILvlCheck:PostSummary()
             return
@@ -170,13 +173,23 @@ function ILvlCheck:ADDON_LOADED(loadedAddonName)
                              "CHALLENGE_MODE_START", "CHALLENGE_MODE_COMPLETED", "READY_CHECK",
                              "READY_CHECK_CONFIRM", "READY_CHECK_FINISHED", "UPDATE_INVENTORY_DURABILITY",
                              "START_PLAYER_COUNTDOWN", "CANCEL_PLAYER_COUNTDOWN", "PLAYER_REGEN_DISABLED",
-                             "CHAT_MSG_ADDON", "PLAYER_EQUIPMENT_CHANGED" }) do
+                             "CHAT_MSG_ADDON", "PLAYER_EQUIPMENT_CHANGED", "ENCOUNTER_LOOT_RECEIVED",
+                             "CHAT_MSG_LOOT" }) do
         pcall(self.RegisterEvent, self, event)
     end
 end
 
 function ILvlCheck:CHAT_MSG_ADDON(prefix, message, channel, sender)
     ns.Share:OnMessage(prefix, message, channel, sender)
+end
+
+-- Loot helper (1.11, Modules/Loot.lua).
+function ILvlCheck:ENCOUNTER_LOOT_RECEIVED(_, _, itemLink, _, playerName)
+    ns.Loot.OnLoot(playerName, itemLink)
+end
+
+function ILvlCheck:CHAT_MSG_LOOT(text)
+    ns.Loot.OnChatLoot(text)
 end
 
 function ILvlCheck:UPDATE_INVENTORY_DURABILITY()

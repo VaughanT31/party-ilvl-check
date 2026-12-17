@@ -30,6 +30,14 @@ The utility bar works from class and spec. A talent choice can add or remove an 
 
 Yes, from 1.9.0: the ready check window in dungeons and raids, with Forever's own buffs, enchants and group utility. Mythic+ scores and keys are hidden there, since Forever has no Mythic+. See [WoW Forever](WoW-Forever.md).
 
+**The loot helper didn't say anything when something dropped.**
+
+It only speaks when the item can be traded and is an upgrade for someone else whose spec can use it. It also needs to know their gear, from an inspect or their own Party iLvl Check, so open the window once with the group.
+
+**Someone has "key stretch" but they're a great player.**
+
+It only looks at their best timed key this season and their spec. Hover their name to see why; an alt or a returning player can easily do better than their record says.
+
 **Reporting a bug.**
 
 Type `/console scriptErrors 1` (or use BugSack), then share the addon version, what you did and the error text on Discord.

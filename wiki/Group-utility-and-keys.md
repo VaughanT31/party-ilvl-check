@@ -24,6 +24,6 @@ The right end of the bar counts the keystones in your group. Hover it for each p
 
 ---
 
-Previous: [Reading the window](Reading-the-window.md) | [Wiki home](Home.md) | Next: [Buffs and gear checks](Buffs-and-gear-checks.md)
+Previous: [Reading the window](Reading-the-window.md) | [Wiki home](Home.md) | Next: [Loot helper and key check](Loot-helper-and-key-check.md)
 
 Didn't find your answer? Ask in the [CtrlShiftZed Discord](https://discord.gg/wz7fw6jM9Z).

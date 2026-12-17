@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.11.0
+
+- **Loot helper:** when someone in your group loots gear they can trade, a chat line says who it's an upgrade for and by how much: *Ironhide looted [Fervent Signet] (Ring, 678), they can trade it. Upgrade for: Barkheal +13 (BiS), Frostbolt +6.* It only counts players whose spec can use the item, and compares against the gear each player had when they were last checked. Loot that's an upgrade for the person who got it can't be traded, so it stays quiet then. Only you see it, nothing is posted.
+- **BiS from Recommended Stats:** with Recommended Stats installed, the loot helper also marks an item that's on a player's BiS list for their spec (or the second choice), for raids or Mythic+ depending on where you are.
+- **Gear by slot is shared:** group members on 1.11 send their item level per slot, and anyone one of you inspects is shared the same way, so the loot helper knows more of the group. `/ilvlcheck loot` lists the tradeable upgrades seen this session, `loot test` shows an example line and `loot off` turns it off.
+- **Key check:** each player's highest timed key this season is compared with the key you're running. Strong specs get more room and weaker specs less, based on how high the top Warcraft Logs players of each spec time their keys this season. When it looks like a stretch, *key stretch* shows after their score. Hover their name for the details. It's never posted to chat.
+
 ## 1.10.0
 
 - **Look up a player's runs:** `/ilvlcheck runs Name` lists every key you remember running with them, newest first, and how many were timed. The realm is optional.

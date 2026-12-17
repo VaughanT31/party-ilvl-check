@@ -159,6 +159,8 @@ function ILvlCheck:AuditGear(unit)
         return nil
     end
     audit.tierPieces = CountTierPieces(unit)
+    -- Item level per slot, for the loot helper (1.11, Modules/Loot.lua).
+    audit.slots = ns.Loot and ns.Loot.ReadSlots(unit) or nil
     return audit
 end
 
@@ -168,6 +170,9 @@ function ILvlCheck:ApplyGearAudit(entry, audit)
     end
 
     entry.gearAudit = audit
+    if audit and audit.slots and ns.Loot then
+        ns.Loot.RememberEntry(entry, audit.slots)
+    end
     -- Durability rides on the gear check for its tooltip: shared (1.8), or your own.
     if audit then
         if entry.unit and UnitIsUnit(entry.unit, "player") then

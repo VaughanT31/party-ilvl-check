@@ -37,6 +37,10 @@ Players who were out of range are checked again automatically once they come clo
 
 **Ran with before.** Every key you finish is remembered on your own computer, so rows show `2 timed, 1 over` for players you know and applicants show `ran 3x`. `/ilvlcheck runs` lists your latest runs, `runs min 10` only remembers keys from +10 up, `runs max 500` changes the limit (1000 to start with) and `runs clear` forgets everything. `runs Name` lists your runs with one player, and `runs dungeons` shows each dungeon's runs, timed count and highest timed key.
 
+**Loot helper (1.11).** When someone in your group loots gear they can trade, a chat line (only for you) says who it's an upgrade for and by how much, counting only players whose spec can use it. With Recommended Stats installed it also marks BiS and second choice items for that spec. Group members on 1.11 share their item level per slot. `/ilvlcheck loot` lists this session's tradeable upgrades, `loot test` shows an example and `loot off` turns it off.
+
+**Key check (1.11).** Each player's highest timed key this season is compared with the key you're running, with more room for strong specs and less for weaker ones (from how high the top Warcraft Logs players of each spec time their keys, `ilvlcheck/Data/SpecStrength.lua`, built by `py tools/spec_strength.py` from Push Planner's parse bands). A stretch shows *key stretch* after the score; hover the name for the details.
+
 **Buff strip.** Each row has a ring of icons, green when active and red when missing. Hover one to see which it is.
 
 | Icon | Checks |
@@ -64,6 +68,7 @@ Players who were out of range are checked again automatically once they come clo
 | `/ilvlcheck` | Open or close the window |
 | `/ilvlcheck post` | Post the group summary to chat |
 | `/ilvlcheck testraid` | Show a made-up raid in raid mode |
+| `/ilvlcheck loot` | This session's tradeable upgrades (`loot test` for an example, `loot off` / `loot on`) |
 | `/ilvlcheck scale 0.8` | Window size, 0.5 to 2 (`scale reset` for normal); or drag the bottom-right corner |
 
 ## Install
